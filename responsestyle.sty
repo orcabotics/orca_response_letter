@@ -1,0 +1,111 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{responsestyle}[2026/12/20 Response letter]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{times}
+\RequirePackage[english]{babel}
+\RequirePackage[a4paper,top=2.5cm,bottom=2cm,left=1.7cm,right=1.7cm]{geometry}
+\RequirePackage{indentfirst}
+\RequirePackage[labelfont=bf,labelsep=period]{caption}
+\addto\captionsenglish{\renewcommand{\figurename}{Fig.}}
+\RequirePackage{cite}
+\RequirePackage{needspace}
+\RequirePackage{titletoc}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\PassOptionsToPackage{pdfusetitle}{hyperref}
+\RequirePackage{hyperref}
+
+\definecolor{yf_pink}{HTML}{FCD5CE}
+\definecolor{yf_dark_pink}{HTML}{FFB5A7}
+\definecolor{yf_blue}{HTML}{BBD0FF}
+\definecolor{yf_link_pink}{HTML}{F72585}
+\colorlet{responsePink}{yf_pink!55!white}
+\colorlet{responseBlue}{yf_blue!55!white}
+\newcommand{\rv}[1]{\textcolor{blue}{#1}}
+\hypersetup{colorlinks,linkcolor=black,filecolor=black,
+  urlcolor=yf_link_pink,citecolor=blue,linktoc=all,bookmarksdepth=2}
+
+% The key and the boxes share the same colors.
+\newcommand{\responsekey}{%
+  Our reply follows each \colorbox{responsePink}{\textit{comment}}.
+  In \colorbox{responseBlue}{manuscript excerpts},
+  \rv{blue text} marks revisions.\par}
+
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\dottedcontents{section}[1.16cm]{\large}{2em}{4pt}
+\dottedcontents{subsection}[2cm]{\normalsize}{2em}{4pt}
+\newcommand{\responsecontents}{%
+  \par\vspace{.5cm}\hrule height 1pt\vspace{1cm}%
+  \tableofcontents
+  \clearpage}
+
+% Reviewer zero is the editor. Reset the comment number for each recipient.
+\newcounter{reviewer}
+\newcounter{responsecomment}[reviewer]
+\renewcommand{\theresponsecomment}{%
+  \ifnum\value{reviewer}>0 \thereviewer.\fi\arabic{responsecomment}}
+\newcommand{\response@section}[2]{%
+  \Needspace{10\baselineskip}%
+  \section{#1}%
+  \def\response@role{#2}%
+  \setcounter{responsecomment}{0}}
+\newcommand{\editor}{%
+  \setcounter{reviewer}{0}%
+  \response@section{Response to the Editor}{Editor's}}
+\newcommand{\reviewer}[1][\numexpr\value{reviewer}+1\relax]{%
+  \setcounter{reviewer}{#1}%
+  \response@section{Response to Reviewer~\thereviewer}{Reviewer's}}
+
+\tcbset{response box/.style={
+  enhanced,breakable,beforeafter skip=15pt,
+  fontupper={\setlength{\parskip}{.25\baselineskip}},
+  colback=#1,colframe=#1}}
+\newenvironment{cmt}{%
+  \ifdefined\response@role
+    \Needspace{6\baselineskip}%
+    \refstepcounter{responsecomment}%
+    % Freeze the number here so \nameref also works across reviewers.
+    \expanded{\noexpand\subsection*{\response@role\space Comment \theresponsecomment}}%
+    % Show each comment in the PDF outline, keeping the cover TOC short.
+    \addcontentsline{toc}{subsection}{\@currentlabelname}%
+  \fi
+  \begin{tcolorbox}[response box=responsePink,sharp corners,before upper=\itshape,
+    borderline west={2pt}{0pt}{yf_dark_pink},
+    borderline east={2pt}{0pt}{yf_dark_pink}]%
+}{\end{tcolorbox}}
+
+\newtcolorbox{rev}[1][]{response box=responseBlue,
+  title={#1},fonttitle=\bfseries,coltitle=black,
+  attach title to upper={\par\nobreak}}
+
+% Short forms for everyday writing. Replies stay ordinary LaTeX paragraphs.
+\NewDocumentCommand{\point}{o +m}{%
+  \begin{cmt}\IfValueT{#1}{\label{#1}}#2\end{cmt}}
+\newcommand{\revision}[2][]{\begin{rev}[{#1}]#2\end{rev}}
+\newcommand{\tbd}[1]{%
+  \PackageWarning{responsestyle}{Unfinished text marked with \string\tbd}%
+  \textcolor{red}{#1}}
+
+% Only request BibTeX for citations in this run, even if an old .bbl exists.
+\newif\ifresponse@cited
+\AddToHook{cmd/cite/before}{\global\response@citedtrue}
+\AddToHook{cmd/citen/before}{\global\response@citedtrue}
+\AddToHook{cmd/nocite/before}{\global\response@citedtrue}
+\newcommand{\responsebibliography}[2][unsrt]{%
+  \ifresponse@cited
+    \bibliographystyle{#1}%
+    \bibliography{#2}%
+  \fi}
+
+% Older letters can still use manual headings and plain cmt boxes.
+\newcommand{\specialsectioning}{\setcounter{secnumdepth}{0}}
+\AtBeginDocument{\providecommand{\ec}[1]{\subsection*{Editor's Comment #1}}}
+\newcommand{\rca}[1]{\subsection*{Reviewer's Comment 1.#1}}
+\newcommand{\rcb}[1]{\subsection*{Reviewer's Comment 2.#1}}
+\newcommand{\rcc}[1]{\subsection*{Reviewer's Comment 3.#1}}
+\definecolor{yf_green}{HTML}{66CDAA}
+\newcommand{\org}[1]{\textcolor{yf_green}{#1}}
+\newcommand{\yf}[1]{\textcolor{red}{#1}}

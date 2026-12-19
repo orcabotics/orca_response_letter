@@ -1,0 +1,54 @@
+% !LW recipe=latexmk
+% SPDX-License-Identifier: MIT
+\documentclass[12pt]{article}
+\usepackage{responsestyle}
+
+\title{Response to the Editor and Reviewers}
+\author{} % Leave empty for anonymous review.
+\date{\today}
+
+\begin{document}
+% region Cover letter
+\maketitle
+
+\noindent Dear Editor and Reviewers,
+\medskip
+
+Thank you for reviewing our manuscript. We address each comment below.
+Page and line numbers refer to the revised manuscript.
+
+\responsekey
+
+\medskip
+\noindent Best regards,\\
+The authors
+
+\responsecontents % Remove for a short letter without a contents page.
+% endregion
+
+% region Editor
+\editor
+
+\point{[Paste the editor's comment here.]}
+
+[Summarize your response and indicate where you made changes.]
+% endregion
+
+% region Reviewer
+\reviewer
+
+\point{[Paste the reviewer's first comment here.]}
+
+[Explain how you addressed the comment and why.]
+
+\revision[Section X, page Y, lines A--B]{
+  [Surrounding text.] \rv{[Revised text.]}
+}
+
+\point{[Paste the next comment here.]}
+
+[Write your reply. If you made no change, explain why.]
+% endregion
+
+\responsebibliography{references} % Create references.bib only if you cite works.
+\end{document}

@@ -1,0 +1,54 @@
+{
+  "Response letter – comment and reply": {
+    "scope": "latex,tex",
+    "prefix": "rlp",
+    "body": [
+      "\\point{${1:[Comment]}}",
+      "",
+      "${2:[Reply]}",
+      "$0"
+    ],
+    "description": "Insert a numbered comment and a plain-text reply."
+  },
+  "Response letter – comment, reply and excerpt": {
+    "scope": "latex,tex",
+    "prefix": "rlfull",
+    "body": [
+      "\\point{${1:[Comment]}}",
+      "",
+      "${2:[Reply]}",
+      "",
+      "\\revision[${3:Section X, page Y}]{",
+      "  \\rv{${4:[Revised text]}}",
+      "}",
+      "$0"
+    ],
+    "description": "Add the comment, reply, manuscript location and revised wording."
+  },
+  "Response letter – manuscript excerpt": {
+    "scope": "latex,tex",
+    "prefix": "rlrev",
+    "body": [
+      "\\revision[${1:Section X, page Y}]{",
+      "  \\rv{${2:[Revised text]}}",
+      "}",
+      "$0"
+    ],
+    "description": "Quote a revision with its location."
+  },
+  "Response letter – new reviewer": {
+    "scope": "latex,tex",
+    "prefix": "rlnew",
+    "body": [
+      "% region Reviewer",
+      "\\reviewer",
+      "",
+      "\\point{${1:[Comment]}}",
+      "",
+      "${2:[Reply]}",
+      "$0",
+      "% endregion"
+    ],
+    "description": "Start a foldable reviewer section with the first comment."
+  }
+}

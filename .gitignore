@@ -1,0 +1,19 @@
+# Local LaTeX builds and editors
+/out.nosync/
+/build/
+/out/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+*.xdv
+*.pdf
+*.zip
+.DS_Store
+.vscode/*
+!.vscode/response-letter.code-snippets
